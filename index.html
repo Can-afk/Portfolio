@@ -233,6 +233,16 @@ p,.hero-description,.about-text,.about-services p,.work-detail,footer{font-weigh
 .game-cover{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;cursor:pointer;background:#111;overflow:hidden;color:inherit}
 .game-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .game-card:hover .game-cover img{transform:scale(1.04)}
+.game-cover video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.game-cover video.on{opacity:1}
+.tool-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tool{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;font:800 11px/1 Satoshi,system-ui,sans-serif;letter-spacing:-.2px;color:var(--text);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+.tool{width:auto;min-width:26px;padding:0 7px;cursor:default;white-space:nowrap;transition:background .25s,box-shadow .25s}
+.tool .tn{display:inline-block;max-width:0;overflow:hidden;opacity:0;font-weight:700;letter-spacing:0;transition:max-width .35s cubic-bezier(.22,1,.36,1),opacity .25s,margin .35s}
+.tool:hover .tn,.tool:focus-visible .tn,.tool:focus .tn{max-width:120px;opacity:1;margin-left:6px}
+.tool:hover,.tool:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--text)}
+@media(prefers-reduced-motion:reduce){.tool .tn,.tool{transition:none}}
+.tool svg{display:block}.tool-ai{width:auto;padding:0 9px 0 7px;gap:4px;color:var(--bg);background:var(--text);box-shadow:none}
+.game-stack{margin:2px 0 0;font-size:13px;color:var(--subtle)}.game-stack b{font-weight:600;color:var(--muted)}
 .game-play{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 18px 8px 14px;border-radius:30px;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,10,.8);color:#fff;font-size:14px;font-weight:700;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s}
 .game-card:hover .game-play,.game-cover:focus-visible .game-play{background:#fff;color:#0a0a0a}
 .game-body{display:flex;flex-direction:column;flex:1;gap:12px;padding:20px 22px 22px}
@@ -507,7 +517,7 @@ const PROJECTS = [
   }
 ];
 // END SITE SETTINGS
-const TRANSLATIONS = {"en": {"skip": "Skip to content", "available": "Available for freelance work", "role": "2D & 3D Motion Designer", "hero": "I bring brands and ideas to life through 2D and 3D motion design — from brand films and UI animation to cinematic edits.", "works": "WORKS", "about": "ABOUT", "bio": "My interest in drawing began in childhood and grew into a fascination with movement, colour and shape. Today, I combine that curiosity with 2D and 3D animation to give each project its own visual character.", "services": "WHAT I DO", "motion": "Motion Design", "brand": "Brand Films", "stories": "Stories in motion", "ui": "UI Animation", "digital": "Digital interactions", "editing": "Cinematic Editing", "rhythm": "Rhythm & storytelling", "ai": "AI Workflows", "aiDesc": "Fluent in generative tools", "collab": "Let's collaborate", "contact": "Contact", "vimeo": "Watch on Vimeo ↗", "light": "Switch to light theme", "dark": "Switch to dark theme", "home": "Can Begen home", "player": "Video player", "close": "Close video", "prev": "Previous video", "next": "Next video", "play": "Play", "language": "Language", "project": "Project video", "pageTitle": "Can Begen — 2D & 3D Motion Designer", "description": "Explore motion design, brand films, UI animation and cinematic edits by Can Begen."}, "tr": {"skip": "İçeriğe geç", "available": "Yeni iş tekliflerine açığım", "role": "2D & 3D Animasyon Tasarımcısı", "hero": "Markalar ve dijital projeler için 2D ve 3D animasyonlar hazırlıyorum. Tanıtım filmlerinden arayüz animasyonlarına kadar, fikirleri dikkat çeken görsel işlere dönüştürüyorum.", "works": "ÇALIŞMALARIM", "about": "HAKKIMDA", "bio": "Ben Can. Çocukluğumdan beri çizimle ilgileniyorum; bugün bu ilgimi animasyon ve video tasarımıyla sürdürüyorum. Her projede renk, hareket ve kurguyu bir araya getirerek anlatılmak isteneni güçlü ve anlaşılır bir görsel dille aktarmayı hedefliyorum.", "services": "NELER YAPIYORUM?", "motion": "Animasyon Tasarımı", "brand": "Marka Filmleri", "stories": "Tanıtım ve reklam videoları", "ui": "Arayüz Animasyonları", "digital": "Ekranlara hareket katan detaylar", "editing": "Video Kurgu", "rhythm": "Görüntü, ses ve ritmin uyumu", "ai": "Yapay Zekâ", "aiDesc": "Üretken araçlarla hızlı ve etkili üretim", "collab": "Bir projen mi var?", "contact": "Bana ulaş", "vimeo": "Vimeo’da izle ↗", "light": "Açık temaya geç", "dark": "Koyu temaya geç", "home": "Can Begen ana sayfa", "player": "Video oynatıcı", "close": "Videoyu kapat", "prev": "Önceki video", "next": "Sonraki video", "play": "Oynat", "language": "Dil", "project": "Proje videosu", "pageTitle": "Can Begen — 2D & 3D Animasyon Tasarımcısı", "description": "Can Begen’in 2D ve 3D animasyon, marka filmi, arayüz animasyonu ve video kurgu çalışmalarını inceleyin."}};
+const TRANSLATIONS = {"en": {"skip": "Skip to content", "toolsUsed": "Tools used", "aiAssisted": "AI-assisted", "available": "Available for freelance work", "role": "2D & 3D Motion Designer", "hero": "I bring brands and ideas to life through 2D and 3D motion design — from brand films and UI animation to cinematic edits.", "works": "WORKS", "about": "ABOUT", "bio": "My interest in drawing began in childhood and grew into a fascination with movement, colour and shape. Today, I combine that curiosity with 2D and 3D animation to give each project its own visual character.", "services": "WHAT I DO", "motion": "Motion Design", "brand": "Brand Films", "stories": "Stories in motion", "ui": "UI Animation", "digital": "Digital interactions", "editing": "Cinematic Editing", "rhythm": "Rhythm & storytelling", "ai": "AI Workflows", "aiDesc": "Fluent in generative tools", "collab": "Let's collaborate", "contact": "Contact", "vimeo": "Watch on Vimeo ↗", "light": "Switch to light theme", "dark": "Switch to dark theme", "home": "Can Begen home", "player": "Video player", "close": "Close video", "prev": "Previous video", "next": "Next video", "play": "Play", "language": "Language", "project": "Project video", "pageTitle": "Can Begen — 2D & 3D Motion Designer", "description": "Explore motion design, brand films, UI animation and cinematic edits by Can Begen."}, "tr": {"skip": "İçeriğe geç", "toolsUsed": "Kullanılan programlar", "aiAssisted": "Yapay zekâ destekli", "available": "Yeni iş tekliflerine açığım", "role": "2D & 3D Animasyon Tasarımcısı", "hero": "Markalar ve dijital projeler için 2D ve 3D animasyonlar hazırlıyorum. Tanıtım filmlerinden arayüz animasyonlarına kadar, fikirleri dikkat çeken görsel işlere dönüştürüyorum.", "works": "ÇALIŞMALARIM", "about": "HAKKIMDA", "bio": "Ben Can. Çocukluğumdan beri çizimle ilgileniyorum; bugün bu ilgimi animasyon ve video tasarımıyla sürdürüyorum. Her projede renk, hareket ve kurguyu bir araya getirerek anlatılmak isteneni güçlü ve anlaşılır bir görsel dille aktarmayı hedefliyorum.", "services": "NELER YAPIYORUM?", "motion": "Animasyon Tasarımı", "brand": "Marka Filmleri", "stories": "Tanıtım ve reklam videoları", "ui": "Arayüz Animasyonları", "digital": "Ekranlara hareket katan detaylar", "editing": "Video Kurgu", "rhythm": "Görüntü, ses ve ritmin uyumu", "ai": "Yapay Zekâ", "aiDesc": "Üretken araçlarla hızlı ve etkili üretim", "collab": "Bir projen mi var?", "contact": "Bana ulaş", "vimeo": "Vimeo’da izle ↗", "light": "Açık temaya geç", "dark": "Koyu temaya geç", "home": "Can Begen ana sayfa", "player": "Video oynatıcı", "close": "Videoyu kapat", "prev": "Önceki video", "next": "Sonraki video", "play": "Oynat", "language": "Dil", "project": "Proje videosu", "pageTitle": "Can Begen — 2D & 3D Animasyon Tasarımcısı", "description": "Can Begen’in 2D ve 3D animasyon, marka filmi, arayüz animasyonu ve video kurgu çalışmalarını inceleyin."}};
 let siteLanguage = 'en';
 try { const saved = localStorage.getItem('language'); siteLanguage = ['tr','en'].includes(saved) ? saved : (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'); } catch (_) { siteLanguage = navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'; }
 const t = key => TRANSLATIONS[siteLanguage][key];
@@ -539,6 +549,20 @@ for (const key of ['linkedin', 'behance']) {
 
 const modal = $('videoModal'), player = $('playerVideo');
 let currentIndex = 0, returnFocus = null, savedOverflow = '';
+const TOOLS = {
+ ae:{n:'After Effects',t:'Ae',fg:'#9999ff',bg:'#00005b'},
+ bl:{n:'Blender',t:'Bl',fg:'#fff',bg:'#ea7600'},
+ ps:{n:'Photoshop',t:'Ps',fg:'#31a8ff',bg:'#001e36'},
+ ai:{n:'Illustrator',t:'Ai',fg:'#ff9a00',bg:'#330000'},
+ fg:{n:'Figma',svg:'<svg viewBox="0 0 16 24" width="11" height="16" fill="currentColor" aria-hidden="true"><rect width="8" height="8" rx="4"/><rect x="8" width="8" height="8" rx="4"/><rect y="8" width="8" height="8" rx="4"/><circle cx="12" cy="12" r="4"/><rect y="16" width="8" height="8" rx="4"/></svg>'}
+};
+const DEFAULT_TOOLS = ['ae','bl','ps','ai','fg'];
+function toolRow(project){
+ const ul=document.createElement('ul'); ul.className='tool-row'; ul.setAttribute('aria-label',t('toolsUsed'));
+ (project.tools||DEFAULT_TOOLS).forEach(k=>{const d=TOOLS[k]; if(!d)return; const li=document.createElement('li'); li.className='tool'; li.tabIndex=0; li.setAttribute('aria-label',d.n); const ic=document.createElement('span'); if(d.svg)ic.innerHTML=d.svg; else ic.textContent=d.t; ic.style.display='inline-flex'; const nm=document.createElement('span'); nm.className='tn'; nm.textContent=d.n; li.append(ic,nm); ul.append(li);});
+ if(project.ai){const li=document.createElement('li'); li.className='tool tool-ai'; li.tabIndex=0; li.setAttribute('aria-label',t('aiAssisted')); li.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span>AI</span><span class="tn">'+t('aiAssisted')+'</span>'; ul.append(li);}
+ return ul;
+}
 const records = PROJECTS.map((project, index) => {
  const article = document.createElement('article'); article.className = 'project';
  const button = document.createElement('button'); button.type = 'button'; button.className = 'work-item';
@@ -547,7 +571,7 @@ const records = PROJECTS.map((project, index) => {
  button.append(fallback,play);
  const label = document.createElement('h3'); label.className = 'work-label'; label.hidden = true;
  const detail = document.createElement('p'); detail.className = 'work-detail'; detail.textContent = [project.category,project.role].filter(Boolean).join(' · '); detail.hidden = !detail.textContent;
- article.append(button,label,detail); $('worksGrid').append(article);
+ article.append(button,label,detail,toolRow(project)); $('worksGrid').append(article);
  const record = { project, button, label, fallback, title: project.title || project.vimeoTitle || `Project ${String(index+1).padStart(2,'0')}`, ratio: project.ratio || 16/9, metadataPromise: null };
  const setTitle = title => { record.title = title; label.textContent = title; button.setAttribute('aria-label', t('play') + ' ' + title); };
  record.setTitle = setTitle; setTitle(record.title);
@@ -720,11 +744,11 @@ new MutationObserver(()=>{hideCustomCursor();cursorHost();}).observe(modal,{attr
 (function(){
 'use strict';
 const GAMES=[
- {id:'kartkapis',title:'KARTKAPIŞ',url:'games/kartkapis.html',cover:'assets/games/kartkapis-cover.webp',tags:['tagMulti','tagSolo','tagBoard'],desc:'gameKartkapis'},
- {id:'kesisimgrid',title:'Kesişim Grid',url:'games/kesisim-grid.html',cover:'assets/games/kesisim-grid-cover.webp',tags:['tagDaily','tagCircuit','tagRace'],desc:'gameKesisim'}
+ {id:'kartkapis',title:'KARTKAPIŞ',url:'games/kartkapis.html',cover:'assets/games/kartkapis-cover.webp',video:'assets/games/kartkapis-cover.mp4',stack:['HTML','JavaScript','Firebase','Claude'],tags:['tagMulti','tagSolo','tagBoard'],desc:'gameKartkapis'},
+ {id:'kesisimgrid',title:'Kesişim Grid',url:'games/kesisim-grid.html',cover:'assets/games/kesisim-grid-cover.webp',video:'assets/games/kesisim-grid-cover.mp4',stack:['HTML','JavaScript','Firebase','Claude'],tags:['tagDaily','tagCircuit','tagRace'],desc:'gameKesisim'}
 ];
-Object.assign(TRANSLATIONS.en,{games:'GAMES',tagDaily:'Daily puzzle',tagCircuit:'Circuit mode',tagRace:'2-player race',gameKesisim:'A trivia puzzle on a 3×3 grid: place each card where its row and column intersect, across 9 themes with a new daily board. Also includes Circuit Master, a 10-stage wire puzzle with an online 2-player race.',gamesIntro:'Small games I’ve built. Play them right here in your browser.',play:'Play',playNew:'Open in new tab',fullscreen:'Fullscreen',closeGame:'Close game',gamePlayer:'Game player',tagMulti:'Multiplayer',tagSolo:'Solo mode',tagBoard:'Leaderboard',gameKartkapis:'A fast multiplayer card game for the browser. Create a room, share the code or QR, and grab the right cards before your friends do. Includes a solo mode and a leaderboard.'});
-Object.assign(TRANSLATIONS.tr,{games:'OYUNLAR',tagDaily:'Günlük bulmaca',tagCircuit:'Devre modu',tagRace:'2 kişilik yarış',gameKesisim:'3×3 tahtada satır ile sütunun kesiştiği yere doğru kartı koyduğun bir bilgi bulmacası: 9 farklı deste ve her gün yeni tahta. İçinde ayrıca 10 aşamalı Devre Ustası ve online 2 kişilik yarış modu var.',gamesIntro:'Yaptığım küçük oyunlar. Tarayıcıdan burada hemen oynayabilirsin.',play:'Oyna',playNew:'Yeni sekmede aç',fullscreen:'Tam ekran',closeGame:'Oyunu kapat',gamePlayer:'Oyun penceresi',tagMulti:'Çok oyunculu',tagSolo:'Tek kişilik',tagBoard:'Liderlik tablosu',gameKartkapis:'Tarayıcıda oynanan hızlı bir çok oyunculu kart oyunu. Oda kur, kodu ya da QR’ı paylaş, doğru kartları arkadaşlarından önce kap. Tek kişilik mod ve liderlik tablosu da var.'});
+Object.assign(TRANSLATIONS.en,{builtWith:'Built with',games:'GAMES',tagDaily:'Daily puzzle',tagCircuit:'Circuit mode',tagRace:'2-player race',gameKesisim:'A trivia puzzle on a 3×3 grid: place each card where its row and column intersect, across 9 themes with a new daily board. Also includes Circuit Master, a 10-stage wire puzzle with an online 2-player race.',gamesIntro:'Small games I’ve built. Play them right here in your browser.',play:'Play',playNew:'Open in new tab',fullscreen:'Fullscreen',closeGame:'Close game',gamePlayer:'Game player',tagMulti:'Multiplayer',tagSolo:'Solo mode',tagBoard:'Leaderboard',gameKartkapis:'A fast multiplayer card game for the browser. Create a room, share the code or QR, and grab the right cards before your friends do. Includes a solo mode and a leaderboard.'});
+Object.assign(TRANSLATIONS.tr,{builtWith:'Yapımı:',games:'OYUNLAR',tagDaily:'Günlük bulmaca',tagCircuit:'Devre modu',tagRace:'2 kişilik yarış',gameKesisim:'3×3 tahtada satır ile sütunun kesiştiği yere doğru kartı koyduğun bir bilgi bulmacası: 9 farklı deste ve her gün yeni tahta. İçinde ayrıca 10 aşamalı Devre Ustası ve online 2 kişilik yarış modu var.',gamesIntro:'Yaptığım küçük oyunlar. Tarayıcıdan burada hemen oynayabilirsin.',play:'Oyna',playNew:'Yeni sekmede aç',fullscreen:'Tam ekran',closeGame:'Oyunu kapat',gamePlayer:'Oyun penceresi',tagMulti:'Çok oyunculu',tagSolo:'Tek kişilik',tagBoard:'Liderlik tablosu',gameKartkapis:'Tarayıcıda oynanan hızlı bir çok oyunculu kart oyunu. Oda kur, kodu ya da QR’ı paylaş, doğru kartları arkadaşlarından önce kap. Tek kişilik mod ve liderlik tablosu da var.'});
 
 const $=id=>document.getElementById(id);
 const grid=$('gamesGrid'), dlg=$('gameModal'), frame=$('gameFrame'), wrap=$('gameFrameWrap');
@@ -738,16 +762,27 @@ GAMES.forEach(game=>{
  const badge=el('span','game-play');
  badge.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
  const badgeText=el('span','',{'data-i18n':'play'}); badge.append(badgeText);
- cover.append(img,badge);
+ cover.append(img);
+ if(game.video && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const v=el('video','',{muted:'',loop:'',playsinline:'',preload:'none','aria-hidden':'true',tabindex:'-1'});
+  v.muted=true; v.playsInline=true; v.src=game.video;
+  v.addEventListener('playing',()=>v.classList.add('on'));
+  cover.append(v);
+  if('IntersectionObserver' in window){
+   new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){const p=v.play(); if(p&&p.catch)p.catch(()=>{});} else v.pause(); }),{threshold:.35}).observe(cover);
+  }
+ }
+ cover.append(badge);
  const body=el('div','game-body');
  const title=el('h3','game-title'); title.textContent=game.title;
  const tags=el('ul','game-tags'); game.tags.forEach(k=>{const li=el('li','',{'data-i18n':k});tags.append(li);});
  const desc=el('p','game-desc',{'data-i18n':game.desc});
+ const stack=el('p','game-stack'); const sl=el('b','',{'data-i18n':'builtWith'}); stack.append(sl,document.createTextNode(' '+game.stack.join(' · ')));
  const actions=el('div','game-actions');
  const playBtn=el('button','game-btn',{type:'button','data-i18n':'play'});
  const link=el('a','game-link',{href:game.url,target:'_blank',rel:'noopener','data-i18n':'playNew'});
  actions.append(playBtn,link);
- body.append(title,tags,desc,actions);
+ body.append(title,tags,desc,stack,actions);
  card.append(cover,body);
  grid.append(card);
  const open=()=>openGame(game);
