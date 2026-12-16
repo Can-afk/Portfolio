@@ -337,7 +337,7 @@ p,.hero-description,.about-text,.about-services p,.work-detail,footer{font-weigh
 
 
 /* Design section */
-.dz-filter{display:flex;gap:10px;margin:-8px 0 28px}.dz-filter button{min-height:40px;padding:6px 20px;border:1px solid var(--border);border-radius:30px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;transition:.2s}.dz-filter button:hover{color:var(--text);border-color:var(--text)}.dz-filter button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}.dz-grid{columns:4 240px;column-gap:18px}.dz-item[hidden]{display:none}.dz-item{margin-bottom:18px}
+.dz-filter{display:flex;gap:10px;margin:-8px 0 28px}.dz-filter button{min-height:40px;padding:6px 20px;border:1px solid var(--border);border-radius:30px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;transition:.2s}.dz-filter button:hover{color:var(--text);border-color:var(--text)}.dz-filter button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}.dz-grid{columns:4 240px;column-gap:18px}.dz-item[hidden]{display:none}.dz-more{display:flex;justify-content:center;margin-top:12px}.dz-item{margin-bottom:18px}
 .dz-item{display:block;width:100%;margin:0 0 20px;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;cursor:pointer;break-inside:avoid;position:relative;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .2s}
 .dz-item:hover{transform:translateY(-4px);border-color:var(--accent)}
 .dz-item img{display:block;width:100%;height:auto}
@@ -987,9 +987,10 @@ const DESIGNS=[
  {src:'design/ayt-11.webp',title:'İspatlı Anlatımla',tag:'ayt',w:1080,h:1350},
  {src:'design/ayt-12.webp',title:'İkiz Soru ile Hatalarını Tekrar Etmezsin',tag:'ayt',w:1080,h:1350}
 ];
-Object.assign(TRANSLATIONS.en,{design:'DESIGN'});Object.assign(TRANSLATIONS.tr,{design:'TASARIM'});
+Object.assign(TRANSLATIONS.en,{design:'DESIGN',loadMore:'Load more'});Object.assign(TRANSLATIONS.tr,{design:'TASARIM',loadMore:'Daha fazla göster'});if(typeof setLanguage==='function')setLanguage(siteLanguage,false);
 (function(){const sec=document.getElementById('design');if(!DESIGNS.length)return;sec.hidden=false;const g=document.getElementById('dzGrid'),m=document.getElementById('dzModal');
-DESIGNS.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='dz-item';b.setAttribute('aria-label',d.title);const i=document.createElement('img');i.src=d.src;i.alt=d.title;i.loading='lazy';i.width=d.w;i.height=d.h;b.dataset.tag=d.tag;const t=document.createElement('span');t.textContent=d.title;b.append(i,t);b.onclick=()=>{document.getElementById('dzImg').src=d.src;document.getElementById('dzImg').alt=d.title;document.getElementById('dzCap').textContent=d.title;m.showModal();};g.append(b);});
+DESIGNS.forEach((d,n)=>{const b=document.createElement('button');b.type='button';b.className='dz-item';b.setAttribute('aria-label',d.title);const i=document.createElement('img');i.src=d.src;i.alt=d.title;i.loading='lazy';i.width=d.w;i.height=d.h;b.dataset.tag=d.tag;const t=document.createElement('span');t.textContent=d.title;b.append(i,t);b.onclick=()=>{document.getElementById('dzImg').src=d.src;document.getElementById('dzImg').alt=d.title;document.getElementById('dzCap').textContent=d.title;m.showModal();};b.hidden=n>=8;g.append(b);});
+if(DESIGNS.length>8){const w=document.createElement('div');w.className='dz-more';const mb=document.createElement('button');mb.type='button';mb.className='game-btn';mb.setAttribute('data-i18n','loadMore');mb.textContent=TRANSLATIONS[siteLanguage].loadMore;mb.onclick=()=>{g.querySelectorAll('.dz-item[hidden]').forEach(x=>x.hidden=false);w.remove();};w.append(mb);g.after(w);}
 document.getElementById('dzClose').onclick=()=>m.close();m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('dz-body'))m.close();});})();
 </script>
 </body>
